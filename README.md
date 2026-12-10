@@ -4,7 +4,33 @@
 
 ## <img src="examples/onicode/modernreadme-assets/install.svg" width="24" height="24" alt=""> Install
 
-Copy the .claude/skills/onicode folder from this repository into the same location in your project. Commit the folder to share its actions with contributors. For a personal installation, copy onicode into ~/.claude/skills/ instead.
+OniCode is one folder named `onicode`. Installing it means copying that folder into a `.claude/skills` directory, which is where Claude Code looks for skills.
+
+**1. Download this repository**
+
+~~~sh
+git clone https://github.com/onipixel/onicodeskillz.git
+~~~
+
+**2. Copy the `onicode` folder into your skills directory**
+
+macOS and Linux:
+
+~~~sh
+mkdir -p ~/.claude/skills && cp -r onicodeskillz/.claude/skills/onicode ~/.claude/skills/
+~~~
+
+Windows (PowerShell):
+
+~~~powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null; Copy-Item -Recurse -Force onicodeskillz\.claude\skills\onicode "$HOME\.claude\skills\"
+~~~
+
+This makes OniCode available in every project. To add it to a single project instead, copy the same `onicode` folder into `.claude/skills/` inside that project, and commit it there to share the commands with your team.
+
+**3. Check it works**
+
+Start Claude Code and run `/onicode`. It replies with the list of available actions.
 
 ## <img src="examples/onicode/modernreadme-assets/terminal.svg" width="24" height="24" alt=""> Build the docs
 
