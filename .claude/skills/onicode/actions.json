@@ -1,0 +1,14 @@
+{
+  "createdocs": {
+    "description": "Build or refresh the repository README and codebase handbook.",
+    "load": [
+      "modules/onibuild-docs/workflow.md"
+    ]
+  },
+  "modernreadme": {
+    "description": "Restyle the project README for GitHub and create a standalone HTML edition.",
+    "load": [
+      "modules/modernreadme/workflow.md"
+    ]
+  }
+}
