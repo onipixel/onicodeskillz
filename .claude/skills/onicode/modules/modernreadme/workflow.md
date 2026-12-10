@@ -50,7 +50,7 @@ Put an icon beside selected headings, leaving the heading text intact:
 
 Use only icons that fit the section: install (setup), terminal (commands and usage), code (API and examples), guide (documentation), modules (architecture, plugins), workflow (process, contributing), test (testing), license. A section with no fitting icon gets none.
 
-An icon can change the anchor GitHub generates for its heading. Keep every link noted in step 1 working: confirm the anchor on a rendered GitHub preview where one is available, and otherwise leave the icon off headings that are link targets. Preserve existing heading wording wherever possible for the same reason.
+An icon in front of the heading text changes GitHub's anchor: the heading above gets `#-install`, not `#install`. Keep every link noted in step 1 working. Point links you control (the README's own contents list, docs in the repository) at the new anchor, and leave the icon off any heading that outside links target. Preserve existing heading wording wherever possible for the same reason.
 
 ## 4. Build the HTML edition
 
@@ -64,7 +64,7 @@ Produce modernreadme.html next to the README, or a free descriptive filename if 
 | `{{NAV}}` | One `<a href="#id">Heading</a>` per section, in order |
 | `{{SECTIONS}}` | One `<section id="id"><h2><img src="ICON" width="24" height="24" alt="">Heading</h2>…</section>` per second-level heading, the img only where the README has an icon |
 
-Mirror the verified README content, including deeper sections, links and code examples. Deeper headings become h3. The template styles p, ul, ol, pre with code, inline code, blockquote, table, details, hr and img, so use those elements and add no style attributes. Content between the summary and the first heading goes in an opening section. Use each heading's GitHub anchor as its section ID so links match across both editions. Add class="wide" to a section that holds a table, wide code, or far more content than its neighbors.
+Mirror the verified README content, including deeper sections, links and code examples. Deeper headings become h3. The template styles p, ul, ol, pre with code, inline code, blockquote, table, details, hr and img, so use those elements and add no style attributes. Content between the summary and the first heading goes in an opening section. Use each heading's plain slug as its section ID (install, build-the-docs), without the leading hyphen an icon adds on GitHub, and rewrite in-page links to match. Add class="wide" to a section that holds a table, wide code, or far more content than its neighbors.
 
 HTML-escape text, attributes and code. Embed the filled posters and selected icons as `data:image/svg+xml;base64,` URIs, and repo-local content images where practical. Resolve other links to the same destinations as in the GitHub edition. Set the html lang attribute when the README is not in English. Keep the HTML portable: no scripts, no remote fonts.
 
